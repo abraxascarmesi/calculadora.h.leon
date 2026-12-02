@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Científica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="calc" aria-label="Calculadora">
+      <header class="calc__top">
+        <div class="brand">
+          <span class="brand__dot"></span>
+          <span>Calc<strong>Sci</strong></span>
+        </div>
+        <div class="toggles">
+          <button class="pill" id="btn-2nd" aria-pressed="false" title="Funciones inversas">2nd</button>
+          <div class="seg" role="group" aria-label="Modo angular">
+            <button class="seg__opt is-active" data-angle="deg">DEG</button>
+            <button class="seg__opt" data-angle="rad">RAD</button>
+          </div>
+          <button class="pill pill--icon" id="btn-history" title="Historial" aria-label="Mostrar historial">⟲</button>
+        </div>
+      </header>
+
+      <div class="display" aria-live="polite">
+        <input id="expr" class="display__expr" type="text" spellcheck="false" autocomplete="off"
+               placeholder="0" aria-label="Expresión" />
+        <div class="display__result" id="result">&nbsp;</div>
+        <div class="display__error" id="error"></div>
+      </div>
+
+      <div class="keys" id="keys">
+        <!-- Fila científica 1 -->
+        <button class="k k--fn" data-ins="sin(" data-alt="asin(" data-label-alt="sin⁻¹">sin</button>
+        <button class="k k--fn" data-ins="cos(" data-alt="acos(" data-label-alt="cos⁻¹">cos</button>
+        <button class="k k--fn" data-ins="tan(" data-alt="atan(" data-label-alt="tan⁻¹">tan</button>
+        <button class="k k--fn" data-ins="ln(" data-alt="exp(" data-label-alt="eˣ">ln</button>
+        <button class="k k--fn" data-ins="log(" data-alt="10^" data-label-alt="10ˣ">log</button>
+
+        <!-- Fila científica 2 -->
+        <button class="k k--fn" data-ins="sinh(" data-alt="tanh(" data-label-alt="tanh">sinh</button>
+        <button class="k k--fn" data-ins="cosh(" data-alt="abs(" data-label-alt="|x|">cosh</button>
+        <button class="k k--fn" data-ins="sqrt(" data-alt="cbrt(" data-label-alt="∛">√</button>
+        <button class="k k--fn" data-ins="^2" data-alt="^3" data-label-alt="x³">x²</button>
+        <button class="k k--fn" data-ins="^" data-alt="root(" data-label-alt="ⁿ√">xʸ</button>
+
+        <!-- Fila científica 3 -->
+        <button class="k k--fn" data-ins="pi">π</button>
+        <button class="k k--fn" data-ins="e">e</button>
+        <button class="k k--fn" data-ins="!">n!</button>
+        <button class="k k--fn" data-ins="(">(</button>
+        <button class="k k--fn" data-ins=")">)</button>
+
+        <!-- Teclado numérico -->
+        <button class="k k--num" data-ins="7">7</button>
+        <button class="k k--num" data-ins="8">8</button>
+        <button class="k k--num" data-ins="9">9</button>
+        <button class="k k--danger" data-action="del" aria-label="Borrar">⌫</button>
+        <button class="k k--danger" data-action="clear">AC</button>
+
+        <button class="k k--num" data-ins="4">4</button>
+        <button class="k k--num" data-ins="5">5</button>
+        <button class="k k--num" data-ins="6">6</button>
+        <button class="k k--op" data-ins="×">×</button>
+        <button class="k k--op" data-ins="÷">÷</button>
+
+        <button class="k k--num" data-ins="1">1</button>
+        <button class="k k--num" data-ins="2">2</button>
+        <button class="k k--num" data-ins="3">3</button>
+        <button class="k k--op" data-ins="+">+</button>
+        <button class="k k--op" data-ins="-">−</button>
+
+        <button class="k k--num" data-ins="0">0</button>
+        <button class="k k--num" data-ins=".">.</button>
+        <button class="k k--fn" data-ins="ans">Ans</button>
+        <button class="k k--fn" data-ins="%">%</button>
+        <button class="k k--eq" data-action="equals">=</button>
+      </div>
+    </section>
+
+    <aside class="history" id="history" aria-label="Historial">
+      <header class="history__top">
+        <h2>Historial</h2>
+        <button class="link" id="btn-clear-history">Limpiar</button>
+      </header>
+      <ul class="history__list" id="history-list">
+        <li class="history__empty">Aún no hay cálculos</li>
+      </ul>
+      <footer class="history__foot">
+        <a href="/docs" target="_blank" rel="noopener">API docs ↗</a>
+        <span class="status" id="status"><span class="status__dot"></span>API</span>
+      </footer>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
